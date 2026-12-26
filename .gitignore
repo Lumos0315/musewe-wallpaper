@@ -1,0 +1,27 @@
+# Compiled host, staged payloads and SDK cache
+/muse/bin/
+/muse/.build/
+/muse/dist/
+/muse/scripts/run-daemon.vbs
+/dist/
+node_modules/
+*.nupkg
+*.log
+*.tmp
+
+# Local settings, media directories and verification artifacts
+.env
+.env.*
+config.json
+*.token
+*.local
+*.bak
+*.zip
+screenshots/
+artifacts/
+backups/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini

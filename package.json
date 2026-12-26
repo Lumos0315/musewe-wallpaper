@@ -1,0 +1,24 @@
+{
+  "name": "musewe-wallpaper",
+  "version": "1.1.0",
+  "description": "Windows 版 Muse 的动态壁纸、毛玻璃、局部淡化和挂件插件",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lumos0315/musewe-wallpaper.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "powershell.exe -NoLogo -NoProfile -File ./muse/build.ps1",
+    "bundle": "node muse/bundle.mjs",
+    "preview": "node muse/daemon.mjs --preview",
+    "status": "node muse/install.mjs status",
+    "test": "node --test muse/tests/offline.test.mjs muse/tests/page.test.mjs",
+    "test:browser": "node muse/tests/page-browser.mjs && node muse/tests/browser.mjs",
+    "test:windows": "node muse/tests/windows.mjs"
+  }
+}

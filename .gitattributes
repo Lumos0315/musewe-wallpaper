@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.vbs text eol=crlf
+*.webp binary
+*.png binary
+*.ico binary
+core/payload/vendor/webwallgl.global.min.js -text -diff linguist-vendored

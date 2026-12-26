@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src blob: data:; font-src data:; connect-src blob: data:; frame-src about:; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>MuseWE 壁纸</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="panel.css">
+  <script defer src="bridge.js"></script>
+  <script defer src="tide.js"></script>
+  <script defer src="player.js"></script>
+  <script defer src="controls.js"></script>
+  <script defer src="panel.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main id="shade" hidden>
+    <section id="panel" role="dialog" aria-modal="true" aria-label="MuseWE 壁纸设置">
+      <header>
+        <div class="brand">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><defs>
+            <linearGradient id="tide" x2="0" y2="1"><stop stop-color="#ffd7a7"/><stop offset="1" stop-color="#ffa27b"/></linearGradient>
+          </defs>
+          <path d="M4 15a12 12 0 1 1 24 0c-9-5-14 6-24 0" fill="url(#tide)"/>
+          <path d="M3 18q6 4 13 0t13 0M5 23q5 3 11 0t11-1M11 27q3 1 6 0t5-1" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>
+          <span>MuseWE</span>
+        </div>
+        <label class="search"><i data-icon="search"></i><input type="search" id="search" placeholder="搜索壁纸" aria-label="搜索壁纸"></label>
+        <button id="compact" class="compact">调节</button>
+        <div class="import">
+          <button id="add" class="accent" aria-expanded="false" aria-controls="addMenu"><i data-icon="plus"></i><span>添加</span></button>
+          <div id="addMenu" hidden>
+            <button data-pick="media"><i data-icon="image"></i>图片或视频</button>
+            <button data-pick="directory"><i data-icon="folder"></i>壁纸项目目录</button>
+            <button id="paths"><i data-icon="sliders"></i>管理目录</button>
+          </div>
+        </div>
+        <button id="refresh" class="icon" title="重新扫描壁纸库" aria-label="重新扫描壁纸库" data-icon="refresh"></button>
+        <button id="close" class="icon" title="关闭 (Esc)" aria-label="关闭壁纸设置" data-icon="close"></button>
+      </header>
+      <div class="body">
+        <div class="collection">
+          <nav id="filters" aria-label="筛选壁纸">
+            <button data-kind="all">全部</button><button data-kind="favorites"><i data-icon="heart"></i>收藏</button>
+            <button data-kind="scene">场景</button><button data-kind="video">视频</button>
+            <button data-kind="image">图片</button><button data-kind="web">网页</button>
+          </nav>
+          <div class="catalog">
+            <div id="grid"></div>
+            <div id="empty" hidden><i data-icon="image"></i><strong></strong><span></span><button>显示全部壁纸</button></div>
+          </div>
+          <footer>
+            <span id="count" role="status"></span>
+            <span class="hint">快速切换 <kbd>Ctrl Alt Q</kbd></span>
+            <button id="openFull">打开壁纸库 <i data-icon="arrow"></i></button>
+          </footer>
+        </div>
+        <aside>
+          <div class="track">
+            <div class="now"><div id="cover"></div><div class="trackLabel"><strong id="trackName"></strong><small id="trackInfo"></small></div>
+              <button class="icon" id="star" data-icon="heart" aria-label="收藏当前壁纸" title="收藏当前壁纸"></button>
+            </div>
+            <div class="playback">
+              <button id="previous" data-icon="prev" class="icon" title="上一张" aria-label="上一张"></button>
+              <button id="play" class="icon" title="暂停" aria-label="暂停"></button>
+              <button id="next" data-icon="next" class="icon" title="下一张" aria-label="下一张"></button>
+              <button id="remove" hidden title="从本插件移除，保留原文件">移出列表</button>
+            </div>
+          </div>
+          <nav id="tabs" aria-label="调整选项">
+            <button data-tab="look">画面</button><button data-tab="pet">挂件</button>
+            <button data-tab="play">播放</button><button data-tab="props">属性</button>
+          </nav>
+          <div id="controls"></div>
+          <div class="tail"><button id="reset">重置画面</button><button id="done" class="accent">完成</button></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <div id="notice" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

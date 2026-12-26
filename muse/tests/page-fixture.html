@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN" class="dark" data-hatch-windows-app>
+<meta charset="utf-8">
+<style>
+*{box-sizing:border-box}
+/* In Muse 7.19 this layered utility overrides even unlayered !important CSS. */
+@layer utilities {
+  .\!backdrop-blur-none{backdrop-filter:none!important}
+}
+html{--bg-primary:#181819;--text-secondary:#ffffff84}
+html.light{--bg-primary:#fafafa;--text-secondary:#15151588}
+body{margin:0;font:16px/1.55 'Microsoft YaHei UI', sans-serif;color:white;background:var(--bg-primary)}
+.light body{color:#141820}
+#root{height:100vh;position:relative;display:flex}
+[data-hatch-pane-frame=chat]{display:flex;width:100%;overflow:hidden}
+[data-hatch-chat-content]{flex:1;position:relative;overflow:hidden;transition:opacity 2s}
+#hatch-chat-scroll{height:100%;padding:56px 36px 96px;overflow:auto}
+[data-hatch-status-panel-card]{width:320px;display:flex;flex-direction:column}
+[data-hatch-status-sidebar-avatar]{height:180px;display:grid;place-items:center}
+[role=img]{width:96px;height:96px;border-radius:50%;background:#3672b5}
+.overflow-y-auto{padding:20px;overflow-y:auto;flex:1;font-size:14px}
+[data-hatch-composer-chrome]{border-radius:32px;position:absolute;bottom:18px;left:24px;right:344px;padding:18px 24px}
+.text-text-secondary,[data-hatch-composer-placeholder-label]{color:var(--text-secondary)}
+[data-radix-popper-content-wrapper]{position:fixed;z-index:50;left:24%;top:26%;width:44%}
+[data-radix-popper-content-wrapper]:has([role=menu]){top:auto;bottom:90px;left:38px;width:200px}
+[data-slot=popover-content],[role=menu]{border-radius:22px;overflow:hidden}
+[data-slot=command-input]{width:100%;border:0;border-bottom:1px solid #8886;background:transparent;padding:20px;color:inherit;font:inherit}
+[role=listbox]{overflow-y:auto;max-height:240px;padding:12px}
+[role=option],[role=menuitem]{padding:8px 12px;border-radius:12px}
+[role=option]:hover,[role=menuitem]:hover{background:#8885}
+[role=option] small{display:block}
+.bg-bg-primary{background:var(--bg-primary)}
+.pointer-events-none{pointer-events:none}
+.opacity-0{opacity:0}
+</style>
+<div id="root">
+  <div data-hatch-pane-frame="chat" data-hatch-vt-pane="chat">
+    <main data-hatch-chat-content>
+      <div data-hatch-route-key="main">
+        <div data-hatch-vt-pane="chat-feed">
+          <div id="hatch-chat-scroll" role="region"><div data-hatch-assistant-message-body>
+            <h2>周末城市漫步</h2>
+            <p>路线从湖畔开始，经过图书馆和美术馆，沿着长堤向西，到达旧车站。</p>
+          </div></div>
+        </div>
+      </div>
+    </main>
+    <aside data-hatch-status-panel-card>
+      <div data-hatch-status-sidebar-avatar><div role="img"></div></div>
+      <div style="padding:12px 20px">我的任务</div>
+      <div class="overflow-y-auto hatch-scrollbar-overlay"><small class="text-text-secondary">今天</small><p>核对开馆时间</p><p>查找回程公交</p></div>
+    </aside>
+  </div>
+  <div data-hatch-pane-frame="route-panel" class="pointer-events-none"></div>
+  <div data-hatch-composer-chrome class="bg-fill-blur-thick rounded-32"><span data-hatch-composer-placeholder-label>输入消息</span></div>
+</div>
+<template id="portals">
+  <div data-radix-popper-content-wrapper>
+    <div role="dialog" class="!backdrop-blur-none" data-testid="hatch-quick-search-frame" data-side="bottom" data-slot="popover-content" data-state="open">
+      <div data-slot="command" cmdk-root>
+        <input data-slot="command-input" role="combobox" placeholder="搜索">
+        <div role="listbox" data-slot="command-list" cmdk-list>
+          最近访问
+          <div role="option">湖边步道<small class="text-text-secondary">从西门到图书馆</small></div>
+          <div role="option">周末计划<small class="text-text-secondary">午后适合步行</small></div>
+          <div role="option">公共交通<small class="text-text-secondary">查看回程车次</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div data-radix-popper-content-wrapper>
+    <div role="menu" data-state="open" data-slot="dropdown-menu-content" data-side="right">
+      <div role="menuitem">键盘快捷键</div><div role="menuitem">报告问题</div><div role="menuitem">设置</div>
+    </div>
+  </div>
+</template>
+<script>
+const paragraph = document.querySelector("p");
+for (let i = 0; i < 14; i++) paragraph.after(paragraph.cloneNode(true));
+const canvas = document.createElement('canvas');
+canvas.width = 800;
+canvas.height = 500;
+const g = canvas.getContext('2d');
+g.fillStyle = '#f0d5aa';
+g.fillRect(0,0,800,500);
+for(let i=0; i<48; i++){
+  g.fillStyle = ['#94ceeb','#553e4d','#fdede5','#9aaccd','#e0b6ab','#90607f'][i%6];
+  g.beginPath();
+  g.arc((Math.cos(i)+1)*400,(Math.sin(i*3)+1)*250,100-i,0,7);
+  g.fill();
+}
+window.fixtureImage = canvas.toDataURL();
+window.patches = [];
+window.updateFixture = patch => {
+  Object.assign(window.config,patch);
+  window.__codexweOnHost({type:"config",config:structuredClone(window.config)});
+};
+window.__codexwe_rpc = json => {
+  const {id,method,params} = JSON.parse(json);
+  let result = null;
+  switch(method){
+    case "getConfig":result=structuredClone(window.config);break;
+    case "listLibrary":result={items:[{kind:"we",id:"test",title:"城市漫步",type:"image"}]};break;
+    case "prepareWallpaper":result={ok:true,mode:"preview",fallbackThumb:fixtureImage};break;
+    case "getThumb":result={url:fixtureImage};break;
+    case "saveConfig":patches.push(params.patch);updateFixture(params.patch);result=config;break;
+    case "getDiag":result={pid:1001,daemonPort:43328,cdpPort:9235,dataDir:"test"};break;
+  }
+  window.__codexweRpcResolve(id,true,result);
+};
+</script>
+</html>
